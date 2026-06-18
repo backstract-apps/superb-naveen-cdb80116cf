@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: superb-naveen-cdb80116cf-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-759e7f-coll-ce2c5472ced74b07806281ad9930c804/ # e.g. /infallible-naveen-... superb-naveen-cdb80116cf/
+  scaleTargetRef:
+    name: superb-naveen-cdb80116cf-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: superb-naveen-cdb80116cf-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
